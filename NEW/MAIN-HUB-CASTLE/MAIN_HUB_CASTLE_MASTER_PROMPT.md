@@ -1,199 +1,160 @@
-# EARTH'S HORIZON — MAIN HUB ISLAND, CENTRAL CASTLE & SAFE-ZONE MASTER PROMPT
+# EARTH'S HORIZON — CENTRAL CASTLE 3D REBUILD MASTER SPECIFICATION
 
-**Repository:** https://github.com/YUZAKIxNASA/EARTHS-HORIZON  
-**Target branch:** main  
-**Target engine:** Roblox Studio  
-**Priority:** Build this hub first, before unrelated systems.
+Repository: https://github.com/YUZAKIxNASA/EARTHS-HORIZON
+Branch: main
+Engine: Roblox Studio / Luau
+Priority: Main Hub Castle milestone only.
 
-## 1. Mission
+## 0. Required outcome
+Rebuild the castle at the EXISTING Main Hub spawn as a large, impressive, fully playable 3D landmark. The previous result looked small, crude and box-shaped. That is NOT an acceptable final castle. Create a coherent medieval-fantasy fortress with a strong silhouette, layered architecture, designed geometry, varied rooflines, tall towers, a monumental gatehouse and accessible interiors.
 
-Inspect the complete GitHub repository and the actual Roblox Studio project, then construct the Main Hub Island around the existing main spawn location. Build a large, visually impressive, explorable 3D castle at the center. Create the circular PvP safe-zone boundary and the separate shop area on the RIGHT side of the castle, with functional role-specific NPCs.
+The supplied image is only a visual reference. Improve its scale, proportions, geometry, materials, detail and composition. Never paste a flat image into the world or present a pile of plain rectangular Parts as a finished castle.
 
-This is a real Roblox Studio world-building task. Do not stop at writing documentation, drawing a concept, or generating a prompt.
+## 1. Inspect first
+Inspect the complete tracked repository and actual Roblox Studio project before changing anything. Read:
+- Old/Second Plan/CASTLE_DESIGN.md
+- Old/Second Plan/MAP_LAYOUT.md
+- Old/Second Plan/SPAWN_SYSTEM.md
+- Old/Second Plan/NPC_SYSTEM.md
+- Old/Second Plan/SHOP_SYSTEM.md
+- Old/Second Plan/PVP_SYSTEM.md
+- Old/Second Plan/Roblox Game Development Skills List.md
+- PLAN 3/PLAN_3_MASTER_GUIDE.md
+- PLAN 3/REAL_TIME_MAP_SYSTEM.md
+- PLAN 3/BRANDING_AND_LOGO.md
 
-## 2. Repository audit — mandatory first step
+Inspect all other files, scripts, assets, terrain, models, meshes, map pipeline, spawn objects, zones, combat, NPCs, shops, bank, logo and Studio integrations too. Identify the exact existing spawn transform, island bounds, orientation, scale, coordinate convention and dependencies. Report the audit and intended changes before editing.
 
-Read every tracked file in the repository, not only the documents listed here. Inspect scripts, assets, configuration, project files, documentation, and references. At minimum, review:
+### 3D-object skill requirement
+Locate and use the actual installed 3D object/model creation skill supplied to the project. Read its instructions and follow its modelling workflow. Also use relevant available Roblox skills from the project skill pack:
+- roblox-world-level-design
+- roblox-asset-pipeline
+- roblox-studio-workflow
+- roblox-performance-optimization
+- roblox-mobile-playtest
+- roblox-playtest-qa
+- roblox-creator-store-security-audit
+- roblox-luau-architecture and roblox-debugging-bugfix where code is required.
 
-- `Old/PLAN-ONE/PLAN_ONE_EARTH_WORLD_MAP.md`
-- `Old/PLAN-ONE/README.md`
-- `Old/PLAN-ONE/ROBLOX_SKILLS_INTEGRATION.md`
-- `Old/PROJECT_MASTER_PLAN.md`
-- `Old/README.md`
-- All files under `Old/Second Plan/`, especially `CASTLE_DESIGN.md`, `MAP_LAYOUT.md`, `SPAWN_SYSTEM.md`, `NPC_SYSTEM.md`, `SHOP_SYSTEM.md`, `PVP_SYSTEM.md`, and `TASK_TRACKER.md`
-- All files under `PLAN 3/`, especially `PLAN_3_MASTER_GUIDE.md`, `BRANDING_AND_LOGO.md`, and `REAL_TIME_MAP_SYSTEM.md`
+Do not assume a skill is installed merely because its name appears in documentation. If the 3D-object skill is missing or inaccessible, state that exact blocker and use the best available Roblox 3D modelling workflow. Never falsely claim the skill was used.
 
-Understand existing decisions and dependencies before editing. Identify the current main spawn's exact location, the existing island footprint, current safe-zone/PvP implementation, shop requirements, NPC architecture, logo asset, and any existing Roblox Studio integration.
+## 2. Preserve existing work
+Preserve PLAN ONE, the Earth-scale world, Main Hub Island, Live World Map, player information panel, bank interaction and all working systems. Do not replace the world with an empty baseplate. Do not delete or move existing files just for tidiness. Reuse existing spawn, zone, combat, NPC, shop, bank, economy, persistence and map architecture. Do not create duplicate services. Keep changes reversible. Never commit secrets, credentials, API keys or private player data.
 
-Do not claim that GitHub documentation proves a feature exists in the Roblox place. Report missing Studio access or missing assets honestly.
+## 3. Top-down map before building
+Create a measured orthographic top-down hub layout before 3D construction. Use the actual world coordinates and scale; do not guess. Show:
+- Existing main spawn and facing direction.
+- Large central castle footprint, gate, courtyard, towers and paths.
+- Circular plaza and roads.
+- Separate shops on the RIGHT side of the castle; explicitly state north/orientation so right is unambiguous.
+- Separate bank building and Banker Thorne / Central Bank Teller NPC location, preserving the existing E interaction.
+- All approved service/shop NPCs and their documented roles.
+- Circular safe-zone perimeter, radius and PvP exterior.
+- Exits to the wider world.
 
-## 3. Preserve existing work
+Include north arrow, scale, legend, building footprints, entrances and NPC labels. Check overlaps and clear paths. The castle must be the dominant landmark. The 3D build must follow the map; document any measured revision.
 
-- Do not delete, overwrite, or replace the existing Earth-scale world foundation.
-- Preserve PLAN ONE and the existing Live World Map, including telemetry, movement updates, privacy handling, backend synchronization, reconnect and stale-session handling.
-- Preserve existing scripts, models, assets, configuration, and working systems.
-- Reuse existing spawn, NPC, shop, combat, and persistence architecture where possible.
-- Do not create duplicate systems or unrelated new features.
-- Do not move or rename existing files merely to make the folder structure look different. If a proposed move could break links, scripts, tooling, or project workflows, leave the original in place and document the reason.
-- Never commit secrets, credentials, API keys, or private user data.
+## 4. Castle modelling and visual quality
+Create a monumental central keep with a strong silhouette. Include:
+- Grand gatehouse, large gates and a clear approach road/bridge/stair suited to terrain.
+- Multiple tall defensive towers with varied heights and designed roof silhouettes.
+- Thick curtain walls, corner transitions, battlements, parapets and wall-walks.
+- Main keep, courtyard and coherent front, rear and side elevations.
+- Designed roof forms, eaves, ridge details and roof materials.
+- Arched windows, recessed openings, stone frames, columns, buttresses, cornices and stone courses.
+- Balconies, terraces, stairs, landings and railings.
+- Gate details such as arches, doors, hinges, metal bands and heraldic accents.
+- Interior floors, ceilings, supports, doors, corridors and lighting.
 
-## 4. Exact hub layout
+Use actual 3D modelling techniques, meshes and modular architectural assets for visible geometry. Roblox Parts may be used for collision, hidden supports and sensible structural modules, but the visible final architecture must not look like oversized cubes. Avoid identical repeated towers, flat rooflines, primitive geometry, floating parts, fake doors, inaccessible decorative rooms, broken stairs or blocked paths.
 
-Use the EXISTING main spawn location as the center reference. Build the castle centered around that spawn area; do not move the spawn arbitrarily to an unrelated location.
+### Playable interior
+Provide a grand entrance hall, central hall, reception/navigation point, accessible side rooms, corridors, upper level where practical, walkable stairs, accessible tower interiors/viewpoints and clear exits to courtyard/plaza. All intended spaces must be reachable by a normal player.
 
-Prepare a top-down orthographic 2D layout before construction. It must show:
-- The large central castle and its footprint.
-- The exact main spawn point at the castle's front/central arrival area.
-- Castle entrance, courtyard, and approach path.
-- The circular plaza and roads.
-- The circular PvP safe-zone boundary and its radius.
-- The shop district on the RIGHT side of the castle when viewed from the agreed map orientation.
-- Individual shop buildings and their NPC positions.
-- Other required service/NPC locations already defined in the repository.
-- Clear paths and exits to the wider world.
+### Visual quality gate
+Inspect the result from:
+1. Long-distance island approach.
+2. Player eye-level at spawn.
+3. Front three-quarter view.
+4. Both side elevations and rear.
+5. Top-down view.
+6. Interior navigation route.
 
-Add a north arrow, legend, scale reference, and labels. State the map orientation explicitly so “right side” is unambiguous. Keep the castle as the dominant central landmark. Do not crowd the spawn or block the main entrance.
+If it still looks like a boxy blockout, toy fort, pile of cubes or placeholder, do not accept it. Refine silhouette, scale, roof forms, arches, wall depth, materials, lighting and detail. Capture evidence screenshots from these views.
 
-The approved 2D layout must guide the 3D build. Do not silently change the layout during implementation.
+## 5. Materials and branding
+Follow the existing EARTH'S HORIZON world art direction. Do not use the PlayCode purple palette or unrelated UI styling. Use a restrained believable mix of stone, timber, roof material and metal. Use the approved EARTH'S HORIZON logo asset only if it is actually found; do not invent a path, redraw or distort it. Ensure readable lighting and mobile-friendly contrast.
 
-## 5. Large central castle
+## 6. Spawn
+Centre the castle around the existing spawn; do not arbitrarily move the spawn. Position the arrival point safely and orient players toward the grand entrance. Connect the existing /spawn command to the actual configured castle spawn object, not an unrelated hardcoded coordinate. Validate on the server; handle missing character/root part, respawn and repeated requests. Never place players in water or inside geometry. Preserve normal chat behaviour.
 
-Construct a large, detailed, realistic medieval/fantasy-inspired castle that is clearly visible and recognizable from the hub approach.
+## 7. Circular PvP safe zone and 20-second combat tag
+Follow Old/Second Plan/PVP_SYSTEM.md and reuse existing combat/zone services:
+- Visible circular red boundary matching the approved map.
+- PvP damage disabled inside the safe zone.
+- Valid PvP combat outside the zone tags BOTH attacker and victim for 20 seconds.
+- Further valid hits refresh the timer.
+- A tagged player cannot enter until 20 seconds have elapsed since their latest valid PvP hit.
+- Deny entry server-side and show a clear warning/countdown.
+- Enforce damage, zone membership, movement/teleport edge cases, respawn and reconnect on the server.
+- A visual timer alone is not enforcement.
+- NPC/environment damage is not PvP unless existing rules explicitly say so.
 
-Exterior requirements:
-- Grand main entrance and substantial gates.
-- Multiple tall towers and defensive walls.
-- Main keep with coherent proportions.
-- Roofs, windows, balconies, battlements, flags, and architectural detailing.
-- A navigable courtyard and clear entrance approach.
-- Appropriate lighting and environmental detailing.
+## 8. Right-side shops, bank and NPCs
+Build distinct buildings for each shop category already approved in repository documents. Do not invent categories, stock, items or prices. Put them on the castle's right side in the agreed map orientation. Keep the bank separate and preserve Banker Thorne / Central Bank Teller and the existing E prompt flow.
 
-Interior requirements:
-- Large entrance hall and central hall.
-- Accessible rooms and corridors.
-- Multiple floors where practical.
-- Walkable stairs, accessible towers, and balconies/viewpoints.
-- Functional doors/passages and sensible collision.
+Every NPC must have a verified distinct job, name, building/location, interaction range, prompt/dialogue and real action. Do not create decorative NPCs that imply unavailable features. Purchases, bank actions, currency and inventory changes must use existing systems and server validation. If a backend is missing, document the dependency; do not fake transactions or buttons.
 
-Quality requirements:
-- Realistic 3D Roblox construction, not a Minecraft block-by-block castle.
-- Correct player-scale proportions.
-- No floating parts, broken geometry, blocked routes, fake doors, or inaccessible decorative spaces.
-- Use Terrain, Models, MeshParts, and approved assets appropriately.
-- Inspect third-party assets for suspicious scripts before use.
-- Optimize part count, draw calls, streaming, memory, and mobile performance.
-- Do not use unapproved or unavailable assets. Do not invent the location of the project logo.
+## 9. Live World Map integration
+The actual castle and hub structures must appear in the existing PLAN 3 Live World Map:
+- Use the existing authoritative world-change pipeline and coordinate/projection conventions.
+- After Roblox server acceptance and recording, publish validated castle/building/road/boundary changes through the existing backend contract.
+- Show the real castle footprint/structure in the correct map region.
+- Preserve persistence, reconnect, event ordering, stale/live states and player privacy.
+- Do not fabricate map markers or claim live sync without evidence.
+- Verify after website refresh/reconnect and record measured update delay.
+- If Studio-to-backend access is unavailable, report the precise blocker; do not claim the website map changed.
 
-## 6. Circular safe zone and 20-second combat lockout
+## 10. Performance and security
+Target desktop and mobile. Use streaming where appropriate, modular models, sensible collision, reasonable part count and memory. Avoid unanchored parts, expensive per-frame loops, huge textures and unnecessary physics. Audit third-party assets for suspicious scripts. Keep gameplay authority server-side; validate remote calls, positions, purchases and combat state. Keep secrets out of client code and website bundles.
 
-Implement the circular zone according to the existing `Old/Second Plan/PVP_SYSTEM.md` requirements.
+## 11. Execution stages
+A. Audit repository, Studio place, skills and current systems; report exact spawn/map architecture.
+B. Produce measured top-down layout and visual direction.
+C. Build correct 3D footprint, scale, circulation and silhouette; review all camera angles.
+D. Complete detailed 3D modelling: meshes/modular architecture, materials, roofs, arches, battlements, gatehouse, interiors and lighting.
+E. Integrate safe-zone boundary, right-side shops, bank and role-specific NPC placements.
+F. Connect /spawn and server-side 20-second combat lockout; reuse existing systems.
+G. Publish accepted world changes through existing Live Map pipeline and verify website.
+H. Run multiplayer, mobile/desktop, collision, navigation, performance, security, persistence and regression tests; update docs with evidence.
 
-- The designated circular area around the Main Hub/Castle is a PvP safe zone.
-- Make its circular perimeter clearly visible using the project's specified red boundary treatment.
-- Inside the safe zone, player-versus-player damage is disabled.
-- When a valid PvP hit occurs outside the safe zone, apply/refresh a 20-second combat tag to BOTH attacker and victim.
-- A combat-tagged player must NOT be allowed to enter the safe zone until 20 full seconds have passed since their latest valid PvP hit.
-- Further valid hits refresh the 20-second timer.
-- Show a clear remaining-time indicator or warning when entry is denied.
-- Enforce all damage, zone membership, tag state, timer expiry, and entry denial on the server. Never trust client-supplied timer or position values.
-- Handle teleport attempts, respawn, disconnect/rejoin, boundary-edge cases, and movement exploits.
-- Do not confuse a visual timer with the actual server-authoritative restriction.
+Do not start unrelated commands, regions or future systems before this milestone passes review.
 
-The boundary must be a real gameplay boundary, not merely a decorative ring.
+## 12. Acceptance checklist
+- [ ] Complete repository and Studio audit.
+- [ ] Actual 3D-object skill located and used, or absence explicitly reported.
+- [ ] Measured top-down map matches the built world.
+- [ ] Large central castle centred on existing spawn.
+- [ ] Castle is not a crude box/cube blockout.
+- [ ] Designed towers, varied roofs, gatehouse, battlements, arches, materials and architectural depth.
+- [ ] Intended interiors, stairs, towers and routes are accessible.
+- [ ] Correct player scale and collision.
+- [ ] Separate right-side shops and bank unobstructed.
+- [ ] NPC roles/interactions match approved systems.
+- [ ] Red circular safe-zone boundary matches map.
+- [ ] Server-side 20-second combat lockout passes tests.
+- [ ] /spawn reaches the real castle spawn safely.
+- [ ] Live Map reflects accepted castle/building changes from real world data.
+- [ ] PLAN ONE, existing Live Map, player panel and bank still work.
+- [ ] Desktop/mobile performance results recorded.
+- [ ] Evidence screenshots captured from approach, front, sides, rear, top-down and interior.
+- [ ] Docs/task tracker updated with actual status.
 
-## 7. Shop district on the RIGHT side
+## 13. GitHub and truthful completion report
+Update existing castle/map/task documents in place. Preserve historical decisions; append actual implementation details, measured coordinates, model/script names, tests, screenshots/evidence and remaining dependencies. Review the full diff, avoid unrelated changes/secrets, and commit to main only if the repository workflow and permissions allow it.
 
-Build the shop area on the right-hand side of the central castle according to the approved top-down layout.
+Final report must separate: (1) designed, (2) actually built in Roblox Studio, (3) committed to GitHub, (4) verified in Live World Map, (5) tested and observed results, (6) blocked/incomplete.
 
-- Each approved shop category must have its own distinct building; do not combine all shops into one generic building.
-- Give each building a readable sign, recognizable exterior, accessible interior, and clear entrance.
-- Keep enough space between buildings and maintain clear walking paths.
-- Follow the exact shop categories and item requirements already documented in the repository. Do not invent categories, stock, or prices.
+A prompt, screenshot, 2D plan, code file or documentation update is NOT proof that the Roblox castle is built.
 
-### Role-specific NPCs
-
-Place NPCs inside or immediately at their assigned shop/service locations. Each NPC must have a distinct, documented job. Examples only where supported by the existing design:
-- A vendor assigned to a specific shop category.
-- A bank service NPC assigned to the bank.
-- An information/help NPC assigned to an information point.
-
-For every NPC, define its display name, role, assigned building/location, interaction range, prompt/dialogue, and actual action. NPCs must not all perform the same generic interaction.
-
-Reuse the existing NPC and economy architecture. Any purchase, deposit, withdrawal, inventory, or player-state change must be validated by the server and connected to the actual existing systems. Do not create fake buttons, placeholder purchases, disconnected currencies, or NPCs that imply unavailable functionality.
-
-If a required backend/system does not exist yet, build only the approved environment/NPC placement that can safely be completed, document the dependency, and do not fake the missing feature.
-
-## 8. Main spawn behaviour
-
-The main spawn must be positioned at the designated castle arrival/spawn point.
-
-Integrate the existing or planned `/spawn` command:
-- Running `/spawn` teleports the player directly to the Main Hub Island castle spawn point.
-- It must never send the player to a random location or into water.
-- Use the actual configured spawn object/position, not an unrelated hardcoded coordinate.
-- Validate the request on the server.
-- Handle missing character/root part, respawn, and repeated requests safely.
-- Preserve normal chat behaviour.
-
-Do not implement unrelated slash commands in this construction task.
-
-## 9. Branding and simple presentation
-
-Use the approved EARTH'S HORIZON logo/wordmark found in the repository. Preserve the original asset and proportions. Do not invent a replacement logo or use another game's branding.
-
-Keep the world presentation clean and readable. Do not apply an unrelated purple palette or excessive decorative UI. Any UI should follow the existing EARTH'S HORIZON design references.
-
-## 10. Implementation workflow
-
-1. Repository and Roblox place audit.
-2. Baseline report with exact existing spawn, island and relevant system locations.
-3. Top-down 2D hub layout.
-4. Review layout against existing castle/map/PvP/shop/NPC documents.
-5. Build the central castle around the existing spawn.
-6. Build the circular safe-zone boundary and implement/test its server-side 20-second combat lockout.
-7. Build the right-side separate shop buildings and place role-specific NPCs.
-8. Connect `/spawn` to the actual castle spawn point.
-9. Test multiplayer, navigation, collision, mobile/desktop performance, and existing system compatibility.
-10. Update documentation and provide evidence.
-
-Work in small, reversible steps. Do not begin unrelated world regions or later plans before this hub milestone is reviewed.
-
-## 11. Acceptance checklist
-
-- [ ] The castle is actually built in the Roblox place.
-- [ ] The castle is large, central, visually clear, and centered on the existing main spawn area.
-- [ ] The top-down map accurately matches the built environment.
-- [ ] Castle interiors, floors, stairs, towers, and courtyard are accessible.
-- [ ] Circular safe-zone boundary is visible and matches the approved layout.
-- [ ] PvP damage is disabled inside the safe zone.
-- [ ] Both participants receive a server-authoritative 20-second combat tag after valid PvP combat.
-- [ ] A tagged player cannot enter the safe zone until the timer expires; additional hits refresh it.
-- [ ] Separate shop buildings are located on the right side of the castle.
-- [ ] Each placed NPC has its own documented role and working interaction, or a clearly documented system dependency.
-- [ ] `/spawn` reaches the real castle spawn point.
-- [ ] No player is sent into water or obstructed geometry by spawn.
-- [ ] Existing Live World Map and PLAN ONE functionality remain intact.
-- [ ] Desktop and mobile checks have been performed and results recorded.
-- [ ] Changed files, screenshots/evidence, tests, and remaining work are documented.
-
-## 12. GitHub and final report
-
-Update the existing castle, map, spawn, NPC, shop, PvP, and task-tracker documentation in place where appropriate. Keep historical requirements intact; add implementation status and evidence rather than deleting old decisions.
-
-Before committing:
-- Review the complete diff.
-- Confirm no unrelated files were changed.
-- Confirm no secrets were added.
-- Confirm all reported tests were actually run.
-- Commit to the existing `main` branch only if repository permissions and project workflow allow it.
-
-Final report must distinguish:
-1. What was designed.
-2. What was actually built in Roblox Studio.
-3. What was uploaded/committed to GitHub.
-4. What was tested and the observed results.
-5. What remains blocked or incomplete.
-
-Do not mark the castle, safe zone, NPCs, shops, or spawn complete based on documentation alone.
-
-**FINAL PRIORITY: Build the large central castle at the existing spawn, create the circular 20-second combat-lockout safe zone, and build the separate NPC-operated shop district on the castle's right side.**
+FINAL SUCCESS CONDITION: a large, high-quality, fully modelled playable 3D central castle at the existing Main Hub spawn, with the approved hub layout, right-side shops/NPCs, functional safe-zone rules and verified Live World Map integration.
