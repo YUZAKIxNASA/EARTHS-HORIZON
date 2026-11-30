@@ -2,6 +2,7 @@
 
 > **Project name:** EARTH'S HORIZON  
 > **Repository:** `YUZAKIxNASA/EARTHS-HORIZON`  
+> **GitHub link:** https://github.com/YUZAKIxNASA/EARTHS-HORIZON  
 > **Game platform:** Roblox  
 > **Project type:** Large-scale, realistic Earth-inspired open-world survival experience  
 > **Project status:** Planning / pre-development
