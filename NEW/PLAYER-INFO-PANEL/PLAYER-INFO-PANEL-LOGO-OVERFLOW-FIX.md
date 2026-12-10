@@ -1,171 +1,153 @@
-# EARTH'S HORIZON — Player Information Panel Logo, Coordinates, and Money System Fix
+# EARTH'S HORIZON — Player Information Panel Logo, Coordinates, Money, and Rank System Fix
 
 ## Objective
 
-Correct the existing in-game Player Information Panel without rebuilding or redesigning the HUD. This update covers three specific requirements:
-
-1. Keep the complete EARTH HORIZON logo inside the panel.
-2. Make the player's current position, previously shown as X = 611 and Z = -11, the new local coordinate origin displayed as X = 0 and Z = 0.
-3. Add a working Money system and initialize each player's money balance at 0.
-
-Inspect the existing project and implementation before making changes. Preserve all working systems.
+Correct the existing in-game Player Information Panel without rebuilding or redesigning the HUD. This update covers: (1) contain the complete approved EARTH HORIZON logo inside the panel; (2) use the existing world position X=611, Z=-11 as the panel's local coordinate origin, displaying X=0, Z=0 there; (3) add a persistent Money system initialized at 0; and (4) implement the complete Rank catalogue and badge appearance from the user's supplied reference image. Inspect before editing and preserve existing systems.
 
 ## 1. Logo Overflow / Clipping
 
-### Observed Problem
-
-- The logo at the top of the Player Information Panel is partially cut off.
-- Part of the artwork extends outside the black panel boundary.
-- The displayed logo may be an older asset; verify it against the latest approved logo in the project.
-
-### Required Fix
-
-1. Inspect the existing Player Information Panel hierarchy, scripts, layout constraints, and image assets.
-2. Identify the exact ImageLabel/ImageButton or other UI object rendering the logo.
-3. Inspect its parent container, Position, Size, AnchorPoint, SizeConstraint, AutomaticSize, ClipsDescendants, ZIndex, and layout/padding constraints.
-4. Keep the complete logo visible inside the panel. It must not protrude above, below, or beyond either side of the black panel.
-5. Preserve the original aspect ratio. Use proportional scaling (such as ScaleType = Fit where appropriate); never stretch, squash, crop, or distort the artwork.
-6. Give the logo a dedicated header area with balanced internal padding. Change the header/container dimensions only as much as necessary.
-7. Make the placement responsive across supported screen sizes and aspect ratios, including desktop and mobile. Do not rely on one screenshot's fixed pixel offsets.
-8. If a clearly identifiable latest approved EARTH HORIZON logo exists in the project, use it. Do not invent, redraw, recolor, or substitute a logo. If the correct asset cannot be identified, leave the artwork unchanged and report that confirmation is needed.
+- Inspect the existing panel hierarchy, scripts, constraints, and logo assets.
+- Identify the ImageLabel/ImageButton or other object rendering the logo.
+- Inspect Position, Size, AnchorPoint, SizeConstraint, AutomaticSize, ClipsDescendants, ZIndex, parent containers, and padding/layout constraints.
+- Keep the complete logo inside the black panel, with balanced padding. It must not clip or overflow.
+- Preserve aspect ratio; use proportional fitting such as ScaleType=Fit where appropriate. Never stretch, squash, or crop it.
+- Make the layout responsive on supported screen sizes and aspect ratios.
+- If a clearly identifiable latest approved logo exists, use it. Do not invent, redraw, recolor, or substitute one. Report if the approved asset cannot be identified.
 
 ## 2. Coordinate Origin Reset
 
-### Required Reference
+The screenshot shows existing coordinates X=611, Z=-11. Treat that exact verified world position as the new local display origin. At that position, show X=0, Z=0. Do not move the player, SpawnLocation, map, terrain, or world objects.
 
-The coordinate values visible in the supplied screenshot are:
+Conversion:
+- Local X = current world X - 611
+- Local Z = current world Z - (-11), or current world Z + 11
 
-- Existing X: 611
-- Existing Z: -11
+Validation examples:
+- World (611, -11) -> Display (0, 0)
+- World (612, -11) -> Display (1, 0)
+- World (611, -10) -> Display (0, 1)
+- World (610, -12) -> Display (-1, -1)
 
-Treat that exact existing in-world position as the new local coordinate origin for the Player Information Panel.
-
-At that reference position, the panel must display:
-
-- X: 0
-- Z: 0
-
-This is a coordinate-display/reference-system change. Do not move the player, SpawnLocation, map, terrain, or any world objects just to make the displayed values zero.
-
-### Coordinate Conversion
-
-Use the verified existing world position as the fixed reference:
-
-- Reference world X = 611
-- Reference world Z = -11
-- Displayed local X = current world X - 611
-- Displayed local Z = current world Z - (-11), equivalently current world Z + 11
-
-Therefore, at world position (611, -11), the displayed local coordinates are (0, 0).
-
-Examples for validation:
-
-- World X 611, Z -11 -> Display X 0, Z 0
-- World X 612, Z -11 -> Display X 1, Z 0
-- World X 611, Z -10 -> Display X 0, Z 1
-- World X 610, Z -12 -> Display X -1, Z -1
-
-Keep the existing coordinate axis convention and sign direction. Confirm the actual Roblox coordinate source and ensure the conversion is applied consistently. Do not accidentally swap X and Z or invert an axis.
-
-### Coordinate Requirements
-
-1. Inspect the current coordinate calculation and the exact source of the displayed X/Z values.
-2. Store the reference origin in one clearly named configuration/module location rather than scattering magic numbers through scripts.
-3. Calculate the displayed local coordinates relative to (611, -11).
-4. Keep altitude/height and heading behavior unchanged. This request changes only the displayed X/Z origin unless the existing implementation requires a clearly documented supporting adjustment.
-5. Ensure coordinates update as the player moves and remain accurate after respawn.
-6. Keep the coordinate display stable and readable in the existing panel.
-7. Do not modify the actual world position or the separate Spawn Plate / castle local-coordinate specification.
+Inspect the actual coordinate source, preserve axis/sign conventions, store the reference in one named configuration/module, update values as the player moves and after respawn, and leave altitude/height and heading unchanged. Do not modify the separate Spawn Plate/castle coordinate specification.
 
 ## 3. Money System — Start at Zero
 
-### Required Behavior
+- New players start with Money=0.
+- Show the actual current balance in the panel, not a permanent Unavailable placeholder.
+- Use the existing player-data and persistence architecture; do not create duplicate data stores or conflicting systems.
+- Safely add Money=0 only when the field is missing from an existing profile; never overwrite existing balances or other data.
+- The server is authoritative for every award/deduction. Validate amounts, permissions, and balance rules; do not trust client-provided values.
+- Expose a reusable server-side API for legitimate game systems to award/deduct money.
+- Save/load through existing persistence, handle failures safely, and update the UI with server-confirmed values.
+- Do not add unrequested shops, rewards, or purchase flows. Do not use fake/demo balances.
 
-Add a real, functional Money system for the existing player profile panel.
+## 4. Rank Field and Full Rank System
 
-- Every player's initial Money balance must be 0.
-- The panel must display the player's actual current balance instead of permanently showing "Unavailable".
-- The value must update when valid game systems award or deduct money.
-- The balance must persist between sessions using the project's existing data-saving architecture.
+Implement the full rank system from the supplied image as specified in Section 8 below. Replace the old instruction to leave Rank unchanged: the user has now explicitly approved implementing all ranks shown in the reference. Rank must be server-authoritative, persistent, and displayed with its matching badge in the Player Information Panel. Do not let clients assign or spoof privileged ranks. Keep Rank separate from Money; no automatic money benefits unless separately requested.
 
-### Implementation Requirements
-
-1. Inspect the current player data, profile, server scripts, and persistence system before implementation.
-2. Reuse the existing data architecture and avoid creating a duplicate or conflicting player-data system.
-3. Add a Money field to the existing player data schema with a default value of 0 for new players.
-4. For existing saved profiles that do not yet contain the Money field, safely initialize only the missing field to 0. Do not reset or overwrite existing saved balances or other player data.
-5. The server must be authoritative for balance changes. Do not trust client-provided amounts or allow the client to set its own balance.
-6. Provide a clear, reusable server-side method/API for legitimate game systems to award or deduct money. Validate amounts and reject invalid values, unintended negative balances, and unauthorized requests according to the game's economy rules.
-7. Save and load Money through the existing persistence system. Handle load/save failures safely and avoid falsely displaying an unsaved balance as permanently stored.
-8. Update the Player Information Panel when the server-confirmed balance changes.
-9. Format the displayed amount consistently with the existing UI. Do not add a shop, purchase flow, rewards, or other economy features unless they already exist or are separately requested.
-10. Do not use fake/demo balances or hardcoded changing values.
-
-### Rank Field
-
-Keep the existing Rank field and its current data/display behavior intact. Do not invent ranks, assign arbitrary ranks, or create an unrequested ranking progression system as part of this Money update. If Rank is still unavailable because its system has not been implemented, report that separately.
-
-## 4. Preserve Existing UI and Functionality
+## 5. Preserve Existing UI and Functionality
 
 - Keep the existing Player Information Panel, black visual style, typography, spacing language, and overall placement.
 - Preserve Profile, username, Rank, Money, server information, ping, online-player count, coordinates, altitude, and heading fields.
-- Preserve the panel's collapse/expand control and all existing interactions.
-- Do not change how unrelated profile/server values are retrieved or updated.
+- Preserve collapse/expand behavior and all existing interactions.
 - Do not alter unrelated HUD elements, Roblox default controls, game systems, map objects, or gameplay logic.
-- Do not add decorative elements, animations, or extra information.
-- Avoid duplicate scripts, duplicate data stores, conflicting coordinate sources, or unnecessary architecture changes.
+- Avoid duplicate scripts, duplicate data stores, conflicting coordinate sources, and unnecessary architecture changes.
 
-## 5. Implementation Workflow
+## 6. Implementation Workflow
 
-1. Inspect the full existing Player Information Panel hierarchy and related scripts.
-2. Locate and verify the logo asset and identify the cause of its clipping/overflow.
-3. Inspect the current coordinate source and confirm that the screenshot's X=611, Z=-11 is the intended reference location before applying the offset.
-4. Inspect existing player-data loading, saving, and update patterns before adding Money.
-5. Implement the smallest safe changes within the existing architecture.
-6. Test coordinate conversion at the reference point and at positions on both positive and negative sides of each axis.
-7. Test new-player Money initialization at 0, existing-profile migration when Money is missing, balance updates, and persistence across rejoin.
-8. Test the panel at supported screen sizes, including desktop and mobile, and verify collapsed/expanded states.
-9. Run the experience in Roblox Studio and inspect the actual in-game result.
+1. Inspect the complete panel hierarchy, related scripts, existing player data/persistence, and all relevant image assets.
+2. Identify and correct the logo clipping cause.
+3. Verify that X=611, Z=-11 is the intended reference position before applying the coordinate offset.
+4. Implement Money in the existing data architecture with safe migration.
+5. Inspect the supplied rank image and existing project assets. Confirm the rank names and reproduce each badge's visual design.
+6. Implement server-authoritative rank assignment, permission checks, persistence, and panel display.
+7. Test coordinates on both positive and negative sides of both axes.
+8. Test Money initialization, migration, updates, and persistence after rejoin.
+9. Test every rank, badge display, assignment authorization, and persistence.
+10. Test desktop/mobile layouts and collapsed/expanded panel states in Roblox Studio.
 
-## 6. Acceptance Criteria
+## 7. Acceptance Criteria
 
 ### Logo
-- The complete approved EARTH HORIZON logo is visible.
-- No part is clipped or outside the panel.
-- The logo is not stretched or distorted.
-- The latest approved asset is used when it can be verified.
+- Entire approved logo is visible, contained, and undistorted.
 
 ### Coordinates
-- At the reference world position X=611, Z=-11, the panel displays X=0, Z=0.
-- Movement updates local coordinates correctly on both axes.
-- Axis directions and signs are correct.
-- Altitude and heading remain functional.
-- The world and player positions are not moved to force the displayed origin.
+- World position X=611, Z=-11 displays X=0, Z=0.
+- Movement and sign direction are correct; altitude and heading still work.
+- No world/player object is moved to force the display origin.
 
 ### Money
-- A new player's initial balance is exactly 0.
-- An existing profile missing Money is safely migrated to 0 without erasing other data.
-- Valid server-authorized awards/deductions update the displayed balance.
-- The balance persists after leaving and rejoining.
-- Client exploits cannot arbitrarily set or inflate the balance.
-- No fake balance or demo value is displayed.
+- New-player balance is exactly 0.
+- Missing Money fields migrate to 0 without overwriting other saved data.
+- Server-authorized changes update and persist correctly.
+- Client cannot set or inflate balances.
+
+### Rank
+- All confirmed ranks from the image exist with exact names and matching badges.
+- Rank assignment, display, and persistence work.
+- Privileged ranks and actions are protected by server-side authorization.
+- Unreadable labels or unavailable original icons are reported, not guessed.
 
 ### Preservation
-- Rank and all unrelated panel information remain intact.
-- Existing panel interactions and visual design are preserved.
-- No unrelated gameplay or world systems are changed.
+- Existing panel fields, appearance, controls, and unrelated game systems remain intact.
 
-## 7. Completion Report
+## 8. Full Rank System — Match the Supplied Reference Image
 
-After implementation, report:
+The user explicitly confirmed that the Rank System must match the supplied rank-chart image as closely and exactly as possible. Treat that image as the visual source of truth. This is an approved requirement, not optional.
 
-- Which UI objects, scripts, and assets were inspected.
-- Whether the logo asset was confirmed as current or outdated.
-- The exact layout/property changes made for the logo.
-- The coordinate reference and conversion implemented, with test positions and displayed results.
-- Where Money is stored, how it is initialized, updated, and persisted.
-- How existing player data was migrated safely.
-- Which screen sizes and Roblox Studio play-test conditions were verified.
-- Any incomplete feature, failure, or blocker.
+### Visual Match Requirements
 
-Do not claim any part is fixed or complete until it has been implemented and verified in Roblox Studio. A documentation update alone is not proof of an in-game fix.
+- Reproduce the pixel-art / block-style badge language shown in the reference.
+- Match each badge's displayed name, fill/background color, border/outline, text color, icon/symbol, icon placement, proportions, and overall treatment.
+- Preserve the reference's six-column grouping and order.
+- Do not replace the badge icons with generic emojis or unrelated Roblox icons.
+- Do not simplify the catalogue into plain colored text, invent a new palette, or redesign the badges.
+- Reuse original project badge assets if available. Otherwise recreate each badge individually and compare visually with the reference.
+- Some small labels/icons in the screenshot are low-resolution. Inspect/enlarge the source image and confirm unclear text/symbols; do not silently guess.
+
+### Rank Catalogue — Working Transcription in Reference Column Order
+
+**Column 1 — Staff / Community:** OWNER, ADMIN, MANAGER, MOD, DEV, HELPER, STAFF, FAMOUS, DONATOR, SUPPORTER, TWITCH, YOUTUBE, PLAYER, VILLAGER.
+
+**Column 2 — VIP Tiers:** MVP+, SVIP, WVIP+, WVIP, MVIP+, MVIP, VIP+, VIPS. Verify the last small label against the original image before finalizing.
+
+**Column 3 — Resource / Material Tiers:** NETHERITE, EMERALD, DIAMOND, GOLD, IRON, LAPIS, REDSTONE, COAL.
+
+**Column 4 — Sky Tiers:** SKYGOD, SKYEMPEROR, SKYLORD, SKYZEUS, SKYDUKE, SKYKING, SKYTITAN, SKYELITE, SKYLEGEND, SKYETERNAL, SKYEMPIRE, SKYKNIGHT, SKYPRINCE, SKYNOOB.
+
+**Column 5 — General Prestige Tiers:** HERO, KING, LORD, NOOB, ZEUS, ROYAL, TITAN, MINER, GUEST, MASTER, LEGEND, KNIGHT, HUNTER, WARRIOR.
+
+**Column 6 — Special / Prestige Tiers:** GOD, DUKE, EPIC, ELITE, BARON, DEATH, ANGEL, ARCHER, EMPIRE, FISHER, FARMER, EMPEROR, PALADIN, AMATEUR, CHAMPION, ULTIMATE.
+
+This is a working transcription of the supplied screenshot. Verify every spelling against the source image during implementation; do not silently normalize or rename a rank.
+
+### Rank Assignment and Authority
+
+1. Create one authoritative server-side rank catalogue with stable internal IDs, exact display names, visual badge definitions, and permission levels/flags where needed.
+2. Never trust client-supplied rank, ownership, permissions, or assignment requests.
+3. Only the authorized OWNER/admin authority configured by the project owner may grant, change, or revoke privileged ranks.
+4. Prevent self-assignment of OWNER, ADMIN, or other privileged ranks through LocalScripts, RemoteEvents, client commands, or edited UI.
+5. Enforce permissions on the server; displaying a badge must not itself grant privileges.
+6. Persist rank assignment using the existing player-data architecture. Safely migrate missing rank data without overwriting other profile fields.
+7. Reuse the existing admin architecture if present; do not create an insecure public rank editor.
+8. Show the actual server-authoritative rank and its matching badge in the Player Information Panel.
+9. Reuse the same rank definitions wherever ranks are displayed to avoid inconsistent copies.
+10. Keep Rank separate from Money. Do not automatically award money or benefits based on rank unless separately approved.
+
+### Rank System Acceptance Tests
+
+- Every confirmed rank exists with exact spelling.
+- Every badge matches its reference icon, colors, outline, text, and proportions as closely as possible.
+- All six groups retain their reference order.
+- The actual assigned rank appears in the panel.
+- Rank survives leaving and rejoining.
+- Unauthorized clients cannot grant or spoof privileged ranks.
+- Server-side permission checks protect privileged actions.
+- Money, coordinates, logo, profile, ping, online count, altitude, heading, and collapse/expand behavior remain functional.
+- Unreadable labels or missing source assets are explicitly reported, not guessed.
+
+## 9. Completion Report
+
+After implementation, report the inspected UI objects/scripts/assets; whether the logo asset is current; logo layout changes; coordinate reference and test results; Money storage, initialization, migration, updates and persistence; rank catalogue, badge assets/recreation, assignment permissions and persistence; tested screen sizes and Roblox Studio conditions; and any blockers.
+
+Do not claim any feature is fixed or complete until it has been implemented and verified in Roblox Studio. A documentation update alone is not proof of an in-game fix.
